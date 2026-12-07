@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LARPA – il gioco di chi finge di sapere</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#14081f;--c1:#ff3d9a;--c2:#ffd23f;--card:#2a1240;--tx:#fff4fb;--mu:#b9a2cc}
+body.s{--bg:#0b1511;--c1:#d4af37;--c2:#3ddc97;--card:#15271f;--tx:#f3efe0;--mu:#9bb5a6}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 Georgia,"Times New Roman",serif;min-height:100vh}
+body.f{background:radial-gradient(circle at 50% -10%,#4a1368,var(--bg) 60%)}
+body.s{background:radial-gradient(circle at 50% -10%,#173a2b,var(--bg) 60%)}
+main{max-width:520px;margin:0 auto;padding:18px}
+h1{font:900 44px/1 Impact,"Arial Black",sans-serif;letter-spacing:2px;margin:6px 0;text-align:center;color:var(--c1);text-shadow:3px 3px 0 var(--c2)}
+body.s h1{text-shadow:none;letter-spacing:6px;font-family:Georgia,serif;font-weight:700}
+h2{margin:6px 0;color:var(--c2)}.sub{text-align:center;color:var(--mu);margin:0 0 16px}
+.card{background:var(--card);border:2px solid var(--c1);border-radius:16px;padding:16px;margin:12px 0}
+body.s .card{border-radius:6px;border-color:var(--c1)}
+button,select,input{font:inherit;color:var(--tx)}
+button{background:var(--c1);color:#14081f;border:0;border-radius:12px;padding:13px 16px;font-weight:700;width:100%;margin:6px 0;cursor:pointer}
+body.s button{border-radius:4px;color:#0b1511}
+button.g{background:transparent;color:var(--tx);border:2px solid var(--c1)}
+button:disabled{opacity:.4}
+input[type=text],select{width:100%;background:#0003;border:2px solid var(--mu);border-radius:10px;padding:10px;margin:4px 0}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.pick button{background:var(--card);color:var(--tx);border:2px solid var(--mu);text-align:left}
+.pick button.on{border-color:var(--c2);box-shadow:0 0 0 2px var(--c2)}
+.topic{font:900 30px/1.15 Impact,"Arial Black",sans-serif;text-align:center;color:var(--c2);margin:10px 0}
+body.s .topic{font-family:Georgia,serif;font-weight:700}
+.tm{font:900 64px/1 Impact,sans-serif;text-align:center;color:var(--c1)}
+.chip{display:inline-block;background:#0004;border:1px solid var(--c2);border-radius:99px;padding:4px 12px;margin:3px;color:var(--c2)}
+.imp{border-style:dashed;border-color:var(--c2);font-size:18px}
+.sc{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #fff2}
+.v{display:flex;align-items:center;gap:10px}.v input{width:26px;height:26px;flex:none}
+.sm{color:var(--mu);font-size:14px}
+pre{white-space:pre-wrap;font:inherit}
+</style></head><body class="f"><main id="a"></main>
+<script>
+window.fbReady=new Promise(r=>{window._fbRes=r});
+const T=`Filosofia stoica|Epitteto,dicotomia del controllo,apatheia
+Esistenzialismo|Sartre,angoscia,esistenza precede l’essenza
+Rinascimento italiano|Quattrocento,prospettiva,mecenatismo
+Impressionismo|Monet,en plein air,pennellata veloce
+Arte astratta|Kandinskij,non figurativo,Der Blaue Reiter
+Bauhaus|Gropius,la forma segue la funzione,Weimar
+Rivoluzione francese|Bastiglia,Terrore,Robespierre
+Impero romano|limes,principato,Pax Romana
+Guerra fredda|containment,crisi dei missili,MAD
+Antico Egitto|Maat,Medio Regno,canopi
+Vichinghi|drakkar,saga,Valhalla
+Tettonica a placche|faglia,subduzione,Pangea
+Geografia dei fiumi|bacino idrografico,delta,meandro
+Climi della Terra|Köppen,inversione termica,ITCZ
+Teoria dei numeri|numeri primi,congruenze,Fermat
+Topologia|ciambella e tazza,omeomorfismo,varietà
+Statistica bayesiana|prior,posterior,teorema di Bayes
+Teoria dei giochi|equilibrio di Nash,dilemma del prigioniero,strategia dominante
+Relatività ristretta|dilatazione del tempo,c costante,Lorentz
+Meccanica quantistica|funzione d’onda,principio di indeterminazione,decoerenza
+Termodinamica|entropia,ciclo di Carnot,secondo principio
+Buchi neri|orizzonte degli eventi,Hawking,singolarità
+Chimica organica|gruppo funzionale,isomeria,benzene
+Botanica|fotosintesi,xilema,angiosperme
+Bonsai|jin e shari,defogliazione,nebari
+Funghi e micologia|micelio,basidio,micorriza
+Genetica|CRISPR,allele,epigenetica
+Neuroscienze|sinapsi,corteccia prefrontale,neuroplasticità
+Psicologia cognitiva|bias di conferma,euristica,carico cognitivo
+Trading azionario|stop loss,leva,volatilità
+Analisi tecnica|supporto e resistenza,media mobile,RSI
+Criptovalute|proof of stake,halving,cold wallet
+Value investing|margine di sicurezza,Graham,moat
+Orologeria|tourbillon,calibro,riserva di carica
+Orologi subacquei|ghiera,helium escape valve,ISO 6425
+Vini toscani|Sangiovese,Brunello,uvaggio
+Whisky scozzese|single malt,torba,angel’s share
+Caffè specialty|extraction yield,cupping,natural process
+Cucina giapponese|dashi,umami,kaiseki
+Pasticceria|temperaggio,pâte à choux,laminazione
+Formaggi|stagionatura,caglio,erborinato
+Birra artigianale|luppolo,IBU,fermentazione alta
+Sartoria|spalla camicia,tela canvas,mezza tela
+Moda e streetwear|drop,collab,deadstock
+Sneakers|colorway,midsole,cop
+Fotografia|triangolo dell’esposizione,bokeh,focale
+Cinema d’autore|piano sequenza,Nouvelle Vague,montaggio
+Musica jazz|improvvisazione,II-V-I,bebop
+Musica classica|sonata,contrappunto,Barocco
+Teoria musicale|modi greci,circolo delle quinte,cadenza plagale
+Produzione musicale|sidechain,EQ,compressione
+Letteratura russa|Dostoevskij,romanzo polifonico,Tolstoj
+Poesia ermetica|Ungaretti,analogia,parola scarna
+Architettura gotica|arco rampante,rosone,volta a crociera
+Brutalismo|béton brut,Le Corbusier,massa
+Urbanistica|zonizzazione,gentrificazione,città dei 15 minuti
+Aviazione|portanza,stallo,numero di Mach
+Motori e F1|downforce,undercut,power unit
+Motociclismo|coppia,fork dive,lean angle
+Scacchi|apertura siciliana,zugzwang,finale di torre
+Poker|pot odds,GTO,bluff
+Golf|handicap,birdie,loft
+Tennis|slice,tie-break,servizio e volée
+Calcio tattico|pressing alto,falso nove,linea difensiva
+Boxe|jab,clinch,guardia
+Arrampicata|beta,crux,boulder
+Yoga|asana,pranayama,vinyasa
+Nutrizione sportiva|macronutrienti,carico glicemico,deficit calorico
+Medicina del sonno|ritmo circadiano,fase REM,melatonina
+Programmazione|ricorsione,complessità O(n),puntatori
+Intelligenza artificiale|transformer,backpropagation,overfitting
+Cybersecurity|zero-day,phishing,crittografia asimmetrica
+Blockchain|nodo,hash,smart contract
+Marketing digitale|funnel,CAC,conversion rate
+Economia comportamentale|avversione alla perdita,nudge,ancoraggio
+Macroeconomia|inflazione,curva dei rendimenti,QE
+Diritto romano|usucapione,pater familias,ius civile
+Diritto tributario|forfettario,detraibilità,imponibile
+Antropologia|osservazione partecipante,Lévi-Strauss,rito di passaggio
+Linguistica|fonema,Chomsky,isoglossa
+Mitologia greca|Titani,hybris,Olimpo
+Religioni comparate|monoteismo,sincretismo,Upanishad
+Astrologia occidentale|ascendente,transiti,case
+Astronomia amatoriale|magnitudine,Messier,obiettivo apocromatico
+Esplorazione spaziale|delta-v,orbita di Hohmann,Apollo
+Oceanografia|termoclino,fossa delle Marianne,correnti di marea
+Ornitologia|inanellamento,migrazione,sillabazione del canto
+Entomologia|metamorfosi,eusocialità,feromoni
+Veterinaria equina|andature,ferratura,coliche
+Giardinaggio|pacciamatura,pH del terreno,potatura di ritorno
+Falegnameria|incastro a coda di rondine,venatura,stagionatura del legno
+Saldatura|TIG,bagno di fusione,elettrodo
+Elettronica|legge di Ohm,transistor,PWM
+Stampa 3D|FDM,retraction,supporti
+Antiquariato|provenienza,patina,punzone
+Numismatica|conio,fior di conio,rarità
+Tatuaggi|dotwork,macchinetta rotativa,blackwork
+Urban art|tag,stencil,Banksy
+Teatro|quarta parete,Stanislavskij,Commedia dell’arte
+Danza classica|plié,en pointe,Petipa
+Fumetti|tavola,Moebius,griglia
+Videogiochi|metroidvania,frame data,speedrun
+Jeu de rôle|dungeon master,tiro per colpire,campagna
+Diplomazia|soft power,realpolitik,Congresso di Vienna
+Marina a vela|bolina,spinnaker,virata
+Meteorologia|fronte occlusso,isobare,CAPE
+Archeologia|stratigrafia,datazione al radiocarbonio,Harris matrix`.split("\n").map(x=>{const[a,b]=x.split("|");return{n:a,h:b.split(",")}});
+const IF=`Spiegamelo come se avessi 5 anni!
+Fai un esempio concreto. Subito.
+Chi è il massimo esperto mondiale e cosa ha detto?
+Qual è l’errore più comune che fanno i principianti?
+Da ora parli solo in terza persona.
+Da ora parli sussurrando.
+Devi usare la parola “quindi” ogni frase.
+Racconta un aneddoto personale in merito. Sì, adesso.
+Qual è l’ultima novità del settore? Dimmi una data.
+Spiegalo con una metafora calcistica.
+Parli da telecronista, con enfasi.
+Dimmi il prezzo medio di una cosa del settore.
+Ripeti l’ultima frase, ma al contrario di significato.
+Devi citare un libro (anche inventato… ma credibile).
+Rispondi con un accento straniero a scelta.
+Qual è la cosa più sopravvalutata in questo campo?
+Fingi che ti stia chiamando il tuo capo e rispondi.
+Devi concludere con una citazione famosa.
+Spiegalo senza usare la lettera A per 10 secondi (o prova).
+Come lo spiegheresti a un nonno?
+Dammi tre numeri che c’entrano e perché.
+Fai una domanda a un altro giocatore e ascolta la risposta.
+Che lavoro ci vuole per farlo bene?
+Da ora ogni frase deve cominciare con “Detto francamente”.
+Fai una previsione su dove andrà tra 10 anni.
+Qual è il termine tecnico più difficile? Pronuncialo.
+Ti interrompo: ricomincia da capo in 10 secondi.
+Qual è la differenza tra un esperto e un amatore?
+Mi stai mentendo? Giuralo sul tuo orologio.
+Fai finta di mostrarmi un grafico e descrivilo.`.split("\n");
+const IS=`Q|Fai un esempio concreto, con nome e cognome.
+Q|Qual è l’eccezione che confuta la regola?
+Q|Da dove deriva il nome di questo concetto?
+Q|Qual è la teoria rivale e perché perde?
+Q|Cosa succede se si sbaglia il passaggio chiave?
+Q|Cifre: dammi un ordine di grandezza preciso.
+Q|Chi lo ha inventato o formulato, e quando?
+Q|Spiegamelo come se avessi 5 anni.
+Q|Qual è la critica più dura che gli viene mossa?
+Q|Fammi un confronto con un campo diverso.
+V|Parla solo in terza persona per tutto il turno.
+V|Devi usare la parola che ti indico (a caso) entro 10 secondi.
+V|Nessuna parola che finisce in -mente.
+V|Usa una metafora sportiva in ogni frase.
+V|Parla come in un podcast: tono pacato e sicuro.
+V|Ogni frase deve contenere un numero.
+V|Vietato dire “cioè”, “tipo”, “praticamente”.
+V|Parla senza mai fare pause lunghe, o perdi.
+S|Dimezza il tempo rimasto.
+S|Devi ripartire da capo, con una frase nuova.
+S|Cambia argomento: pesca un’altra carta e continua da lì.
+S|Una frase su due devi dirla in forma di domanda.
+S|Dovrai concludere in modo che anche un bambino capisca.
+S|Rispondi a una domanda del pubblico (a scelta del giocatore).
+S|Ti tolgo un indizio: devi nascondere un termine tecnico.
+S|Devi smentire qualcosa che hai appena detto.
+A|Aiuto: guarda il giocatore alla tua sinistra, lui ti suggerisce una parola.
+A|Aiuto: cambia argomento con eleganza.
+A|Aiuto: ottieni 10 secondi extra.
+A|Aiuto: il primo che ti interrompe perde 1 punto.`.split("\n").map(x=>{const[a,b]=x.split("|");return{t:a,x:b}});
+const TY={Q:"Domanda a trabocchetto",V:"Vincolo",S:"Sabotaggio",A:"Alleato"};
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),rnd=n=>Math.floor(Math.random()*n),A=h=>{$("#a").innerHTML=h};
+const ISQ=IS.filter(c=>c.t!="A"),ISA=IS.filter(c=>c.t=="A"),CH="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+let db,uid,code,S,P={},me,L,isL,isH,ot,unS,unP,mode="f",easy=false,nm="",cd="",fw=0,cs=0,bz=0,fb=0,q=Promise.resolve();
+try{nm=localStorage.getItem("ln")||""}catch(e){}
+const W=f=>{q=q.then(f).catch(e=>console.error(e));return q};
+const ref=()=>db.doc("lobbies/"+code),pref=i=>db.doc("lobbies/"+code+"/players/"+i),nmOf=i=>P[i]?P[i].n:"?";
+const hs=()=>S.m=="f"?2:3,d1=()=>S.m=="f"?{t:"",x:IF[rnd(IF.length)]}:ISQ[rnd(ISQ.length)],fillH=h=>{h=[...h];while(h.length<hs())h.push(d1());return h};
+const ctext=c=>(c.t?TY[c.t]+": ":"⚡ ")+c.x,nt=u=>{if(u.length>T.length-5)u=[];let t;do t=rnd(T.length);while(u.includes(t));return[t,[...u,t]]};
+const fe=x=>x&&x.code=="permission-denied"?"Accesso negato: controlla le regole di Firestore e l’accesso anonimo.":"Errore di connessione, riprova.";
+const hints=c=>`<div style="text-align:center"><span class=sm>${S.m=="f"?"Indizi":"Gergo"}:</span><br>${c.h.map(h=>`<span class=chip>${E(h)}</span>`).join("")}</div>`;
+const R={f:`🎭 <b>LARPA – Versione Festa</b> (3-8 giocatori, un telefono a testa)
+
+<b>Scopo:</b> far credere agli altri che sai l’argomento o che stai larpando. Anche conoscerlo davvero è ammesso!
+
+<b>Turno:</b>
+1. Il larper vede l’argomento solo sul suo telefono: può accettarlo o cambiarlo (1 volta a partita).
+2. Accettato, l’argomento compare a tutti e il larper ha 20 secondi per prepararsi. Poi parte il discorso: 30 secondi (45 se semplificata, con 3 indizi di gergo visibili solo a lui).
+3. Durante il discorso ognuno può giocare 1 carta Imprevisto: compare anonima sul telefono del larper, che deve reggere. A fine turno si scopre chi l’ha giocata. Nessun punto in palio.
+4. Tutti votano <i>sta larpando</i> o <i>sa davvero</i>. Il larper svela la verità: <b>1 punto per ogni persona fregata</b>; chi ha indovinato fa 1 punto.
+
+<b>Fine:</b> ogni giocatore larpa 2 volte, vince chi ha più punti.`,
+s:`🃏 <b>LARPA – Versione Strategica</b> (3-6 giocatori, un telefono a testa)
+
+<b>Scopo:</b> primo a <b>10 punti</b>.
+
+<b>Turno:</b>
+1. Il larper vede l’argomento solo sul suo telefono: può accettarlo o cambiarlo (1 volta a partita).
+2. Accettato, l’argomento compare a tutti e il larper ha 20 secondi per prepararsi. Poi parte il discorso: 30 secondi (45 se semplificata, con indizi di <i>Gergo</i> visibili solo a lui).
+3. Ognuno ha 3 carte Imprevisto (Domanda, Vincolo, Sabotaggio) e può giocarne 1 per turno: compare anonima sul telefono del larper. A fine turno si scopre chi l’ha giocata.
+4. Il larper può usare <b>una volta a partita</b> una carta Alleato (+15 secondi).
+5. Tutti votano <i>sta larpando</i> o <i>sa davvero</i>. Il larper svela la verità: <b>maggioranza sbagliata</b> = il larper ha retto.
+
+<b>Punti:</b>
+• Il larper fa 1 punto per ogni persona fregata.
+• Per ogni Imprevisto: se ha retto +1 per lui e −1 per chi l’ha giocato; se è stato scoperto +1 per chi l’ha giocato.
+• Chi non è stato fregato non fa punti, ma può puntare.`};
+function er(m){const e=$("#er");if(e)e.textContent=m}
+function sv(){const a=$("#nm"),b=$("#cd");if(a)nm=a.value;if(b)cd=b.value;try{localStorage.setItem("ln",nm)}catch(e){}}
+function home(){document.body.className=mode;A(`<h1>LARPA</h1><p class=sub>${mode=="f"?"Fingi di saperlo. Fregali tutti.":"Il bluff è un’arte. Gioca bene le tue carte."}</p>
+<div class=card><h2>Il tuo nome</h2><input type=text id=nm maxlength=14 value="${E(nm)}" placeholder="Nome"></div>
+<div class=card><h2>Crea lobby</h2><div class=pick><button class="${mode=="f"?"on":""}" onclick="sv();mode='f';home()">🎭 Festa<br><span class=sm>Veloce, ironica, 3-8 giocatori</span></button><button class="${mode=="s"?"on":""}" onclick="sv();mode='s';home()">🃏 Strategica<br><span class=sm>Puntate, carte e punteggio: primo a 10 (3-6)</span></button></div>
+<label class=v><input type=checkbox ${easy?"checked":""} onchange="easy=this.checked"><span><b>Modalità semplificata</b><br><span class=sm>Il larper vede 3 indizi di gergo e ha +15 secondi</span></span></label><button onclick="create()">Crea lobby</button></div>
+<div class=card><h2>Unisciti</h2><input type=text id=cd maxlength=4 placeholder="CODICE" value="${E(cd)}" style="text-transform:uppercase"><button onclick="join()">Unisciti</button></div>
+<div id=er class=sm style="color:var(--c2)"></div><button class=g onclick="sv();rules()">📖 Regole</button>`)}
+function rules(){A(`<div class=card><pre>${R[mode]}</pre></div><button onclick="home()">← Indietro</button>`)}
+async function create(){sv();if(!nm.trim())return er("Inserisci il tuo nome");
+try{let c;for(let i=0;i<6;i++){c=[0,0,0,0].map(()=>CH[rnd(CH.length)]).join("");if(!(await db.doc("lobbies/"+c).get()).exists)break}
+await db.doc("lobbies/"+c).set({h:uid,m:mode,e:easy,ph:"lobby",r:0,li:0,order:[],sc:{},tn:{},used:[]});await enter(c)}catch(x){er(fe(x))}}
+async function join(){sv();const c=cd.trim().toUpperCase();if(!nm.trim())return er("Inserisci il tuo nome");if(c.length!=4)return er("Il codice ha 4 caratteri");
+try{const d=await db.doc("lobbies/"+c).get();if(!d.exists)return er("Lobby non trovata");const s=d.data();code=c;
+const ids=(await db.collection("lobbies/"+c+"/players").get()).docs.map(x=>x.id);
+if(!ids.includes(uid)){if(s.ph!="lobby"){code=null;return er("Partita già iniziata")}if(ids.length>=(s.m=="f"?8:6)){code=null;return er("Lobby piena")}}
+await enter(c)}catch(x){code=null;er(fe(x))}}
+async function enter(c){code=c;A(`<p class=sub>Connessione…</p>`);if(!(await pref(uid).get()).exists)await pref(uid).set({n:nm.trim()||"Giocatore",j:Date.now(),sk:1,al:1,h:[]});try{localStorage.setItem("lp",c)}catch(e){}sub()}
+function sub(){unS&&unS();unP&&unP();S=null;P={};const f=()=>A(`<div class=card>Connessione persa. Ricarica la pagina.</div>`);
+unS=ref().onSnapshot(s=>{S=s.exists?s.data():null;ren()},f);
+unP=db.collection("lobbies/"+code+"/players").onSnapshot(s=>{P={};s.docs.forEach(d=>P[d.id]=d.data());ren()},f)}
+function leave(){const r=code&&pref(uid),l=S&&S.ph=="lobby";unS&&unS();unP&&unP();if(l)W(()=>r.delete());try{localStorage.removeItem("lp")}catch(e){}code=null;S=null;P={};home()}
+function ren(){if(!code||!S||!P[uid])return;me=P[uid];document.body.className=S.m;const o=S.order;L=o[S.li];isL=L==uid;isH=S.h==uid;ot=o.filter(i=>i!=L);
+if(S.ph!="lobby"&&me.h.length<hs()&&!fb){fb=1;W(async()=>{try{await pref(uid).update({h:fillH(me.h)})}finally{fb=0}})}
+if(S.ph=="pick"){fw=0;bz=0}
+({lobby:rLobby,pick:rPick,play:rPlay,vote:rVote,res:rRes,end:rEnd})[S.ph]()}
+function rLobby(){const ids=Object.keys(P).sort((a,b)=>P[a].j-P[b].j),n=ids.length;
+A(`<h1>LARPA</h1><div class=card style="text-align:center"><span class=sm>Codice lobby</span><div class=tm>${E(code)}</div><p class=sm>${S.m=="f"?"🎭 Festa":"🃏 Strategica"}${S.e?" · semplificata":""}</p></div><div class=card><h2>Giocatori (${n}/${S.m=="f"?8:6})</h2>${ids.map(i=>`<div class=sc><span>${E(P[i].n)}${i==S.h?" 👑":""}${i==uid?" (tu)":""}</span></div>`).join("")}</div>${isH?`<button ${n<3?"disabled":""} onclick="startG()">INIZIA LA PARTITA</button>`:`<p class=sub>In attesa dell’host…</p><button class=g onclick="leave()">Esci</button>`}`)}
+function startG(){const o=Object.keys(P).sort((a,b)=>P[a].j-P[b].j);if(o.length<3)return;const sc={},tn={};o.forEach(i=>{sc[i]=0;tn[i]=0});const t=rnd(T.length);W(()=>ref().update({ph:"pick",order:o,li:0,r:1,ti:t,used:[t],sc,tn}))}
+function rPick(){const c=T[S.ti];
+if(isL)A(`<p class=sm style="text-align:center">Tocca a te, ${E(nmOf(L))}. Gli altri non vedono l’argomento.</p><div class=card><span class=sm>ARGOMENTO</span><div class=topic>${E(c.n)}</div>${S.e?hints(c):""}</div><button onclick="acc()">✅ Accetta l’argomento</button>${me.sk?`<button class=g onclick="skp()">⏭ Cambia argomento (1 volta a partita)</button>`:""}`);
+else A(`<div class=card style="text-align:center"><p class=sm>${E(nmOf(L))} sta scegliendo l’argomento…</p><div class=topic>❓</div></div>`)}
+function acc(){const n=Date.now();W(()=>ref().update({ph:"play",pe:n+20000,te:n+20000+(S.e?45:30)*1000}))}
+function skp(){const[t,u]=nt(S.used);W(async()=>{await pref(uid).update({sk:0});await ref().update({ti:t,used:u})})}
+function rPlay(){const n=Date.now(),st=n<S.pe?0:1,c=T[S.ti];cs=st;
+let h=`<p class=sm style="text-align:center">${E(nmOf(L))} larpa…</p><div class=card><span class=sm>ARGOMENTO</span><div class=topic>${E(c.n)}</div>${isL&&S.e?hints(c):""}</div><div class=tm id=tm>${Math.max(0,Math.ceil(((st?S.te:S.pe)-n)/1000))}</div><p class=sm style="text-align:center">${st?"Parla!":"Preparati: tra poco tocca a te"}</p>`;
+if(isL){h+=ot.map(i=>P[i]&&P[i].pl&&P[i].pl.r==S.r?P[i].pl:0).filter(Boolean).map(p=>`<div class="card imp">${E(ctext(p))}</div>`).join("");
+if(me.ac&&me.ac.r==S.r)h+=`<div class="card imp">🛡 Alleato: ${E(me.ac.x)}</div>`;
+if(st){if(S.m=="s"&&me.al)h+=`<button class=g onclick="ally()">🛡 Alleato (1 volta a partita)</button>`;h+=`<button onclick="toVote()">Fine tempo → voto</button>`}}
+else h+=me.pl&&me.pl.r==S.r?`<div class="card imp"><span class=sm>Hai giocato (anonimo fino a fine turno)</span><br>${E(ctext(me.pl))}</div>`:`<div class=card><b>Le tue carte</b>${st?"":`<br><span class=sm>Si sbloccano quando parte il discorso.</span>`}${me.h.map((k,i)=>`<button class=g ${st?"":"disabled"} onclick="playC(${i})">${E(ctext(k))}</button>`).join("")}</div>`;
+A(h)}
+function playC(k){const h=[...me.h],c=h.splice(k,1)[0];W(()=>pref(uid).update({pl:{r:S.r,t:c.t||"",x:c.x},h:fillH(h)}))}
+function ally(){const x=ISA[rnd(ISA.length)].x;W(async()=>{await pref(uid).update({al:0,ac:{r:S.r,x}});await ref().update({te:S.te+15000})})}
+function toVote(){W(()=>ref().update({ph:"vote"}))}
+function vote(b){W(()=>pref(uid).update({v:{r:S.r,b}}))}
+function rVote(){const vs=ot.filter(i=>P[i]&&P[i].v&&P[i].v.r==S.r).length,all=vs>=ot.length||fw;
+if(isL)A(`<h2>Verdetto</h2><div class=card><p>Voti ricevuti: ${vs}/${ot.length}</p></div>${all?`<div class=card><p>${E(nmOf(L))}, svela: conoscevi davvero l’argomento?</p></div><button onclick="truth(1)">Larpavo 🎭</button><button class=g onclick="truth(0)">Lo sapevo davvero 🎓</button>`:`<button class=g onclick="fw=1;ren()">Procedi senza gli assenti</button>`}`);
+else A(`<h2>Verdetto</h2><div class=card><p>${E(nmOf(L))} sta <b>larpando</b>?</p></div>${me.v&&me.v.r==S.r?`<p class=sub>Voto inviato. Attendi gli altri…</p>`:`<button onclick="vote(true)">Sta larpando 🎭</button><button class=g onclick="vote(false)">Sa davvero 🎓</button>`}`)}
+function truth(lar){const vt=i=>P[i].v&&P[i].v.r==S.r&&P[i].v.b,fo=ot.filter(i=>!!vt(i)!==!!lar),f=fo.length,held=f*2>ot.length,sc={...S.sc},tn={...S.tn},pls=[];
+sc[L]=(sc[L]||0)+f;tn[L]=(tn[L]||0)+1;
+ot.forEach(i=>{const p=P[i].pl;if(p&&p.r==S.r)pls.push({p:i,t:p.t,x:p.x})});
+if(S.m=="f")ot.forEach(i=>{if(!fo.includes(i))sc[i]=(sc[i]||0)+1});
+else pls.forEach(k=>{if(held){sc[L]++;sc[k.p]=Math.max(0,(sc[k.p]||0)-1)}else sc[k.p]=(sc[k.p]||0)+1});
+const done=S.m=="s"?S.order.some(i=>sc[i]>=10):S.order.every(i=>tn[i]>=2);
+W(()=>ref().update({ph:done?"end":"res",sc,tn,lt:lar,lf:f,lh:held,lp:pls}))}
+const sb=()=>`<div class=card>${S.order.map(i=>`<div class=sc><span>${E(nmOf(i))}</span><b>${S.sc[i]||0}</b></div>`).join("")}</div>`;
+function rRes(){A(`<h2>Risultato</h2><div class=card>${E(nmOf(L))} ${S.lt?"stava larpando":"sapeva davvero l’argomento"}: +${S.lf} (${S.lf}/${ot.length} fregati)${S.m=="s"&&S.lp.length?`<br>${S.lh?"Ha retto agli Imprevisti: +1 a lui, −1 a chi li ha giocati":"Imprevisto riuscito: +1 a chi l’ha giocato"}`:""}</div>${S.lp.length?`<div class="card imp"><span class=sm>Imprevisti giocati</span>${S.lp.map(k=>`<div class=sc><b>${E(nmOf(k.p))}</b><span>${E(ctext(k))}</span></div>`).join("")}</div>`:""}${sb()}${isL||isH?`<button onclick="next()">Prossimo turno →</button>`:`<p class=sub>Attendi il prossimo turno…</p>`}`)}
+function next(){const[t,u]=nt(S.used);W(()=>ref().update({ph:"pick",li:(S.li+1)%S.order.length,r:S.r+1,ti:t,used:u}))}
+function rEnd(){const r=[...S.order].sort((a,b)=>(S.sc[b]||0)-(S.sc[a]||0));A(`<h1>FINE</h1><div class=card style="text-align:center"><p class=sm>Il larper supremo è</p><div class=topic>🏆 ${E(nmOf(r[0]))}</div></div>${sb()}<button onclick="leave()">Esci</button>`)}
+setInterval(()=>{if(!S||S.ph!="play")return;const n=Date.now(),st=n<S.pe?0:1;if(st!=cs){ren();return}const e=$("#tm");if(!e)return;const s=Math.ceil(((st?S.te:S.pe)-n)/1000);if(s<=0){e.textContent="⏰";if(st&&!bz){bz=1;if(navigator.vibrate)navigator.vibrate(300)}}else e.textContent=s},250);
+(async()=>{A(`<p class=sub>Connessione…</p>`);let fe0;try{const f=await Promise.race([window.fbReady,new Promise((_,j)=>setTimeout(()=>j({code:"timeout"}),15000))]);uid=f.uid;db=f.db;fe0=f.err}catch(e){fe0=e}
+if(!db||!uid){A(`<h1>LARPA</h1><div class=card>Impossibile connettersi a Firebase (${E(fe0&&fe0.code||"errore")}). Ricarica la pagina.</div>`);return}
+let c;try{c=localStorage.getItem("lp")}catch(e){}
+if(c){code=c;try{const[a,b]=await Promise.all([ref().get(),pref(uid).get()]);if(a.exists&&b.exists){sub();return}}catch(e){}code=null}
+home()})();
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getAuth,signInAnonymously}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{initializeFirestore,doc,collection,getDoc,getDocs,setDoc,updateDoc,deleteDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+try{
+const app=initializeApp({apiKey:"AIzaSyDKiGl3UjXXjeIBkxPNkCEC2GAfos-r-Ss",authDomain:"larpa-6ea24.firebaseapp.com",projectId:"larpa-6ea24",appId:"1:190220531844:web:cee6c93371c54ae8edaad1"});
+const auth=getAuth(app);
+await signInAnonymously(auth);
+const fs=initializeFirestore(app,{ignoreUndefinedProperties:true});
+const snap=d=>({exists:d.exists(),id:d.id,data:()=>d.data()});
+const qsnap=q=>({docs:q.docs.map(snap)});
+const dref=r=>({get:async()=>snap(await getDoc(r)),set:d=>setDoc(r,d),update:d=>updateDoc(r,d),delete:()=>deleteDoc(r),onSnapshot:(cb,eb)=>onSnapshot(r,s=>cb(snap(s)),eb)});
+const cref=r=>({get:async()=>qsnap(await getDocs(r)),onSnapshot:(cb,eb)=>onSnapshot(r,s=>cb(qsnap(s)),eb)});
+window._fbRes({uid:auth.currentUser.uid,db:{doc:p=>dref(doc(fs,p)),collection:p=>cref(collection(fs,p))}});
+}catch(e){window._fbRes({err:e})}
+</script>
+</body></html>
